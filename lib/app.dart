@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/settings/app_settings.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/home_page.dart';
+import 'features/shell/presentation/app_shell.dart';
 
 class NgebonApp extends ConsumerWidget {
   const NgebonApp({super.key});
@@ -27,7 +27,7 @@ class NgebonApp extends ConsumerWidget {
           child: child!,
         );
       },
-      home: const HomePage(),
+      home: const AppShell(),
     );
   }
 }
