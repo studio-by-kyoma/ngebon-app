@@ -6,5 +6,3 @@
 -
 
 ## Screenshot (jika ada perubahan tampilan)
-```
-```
