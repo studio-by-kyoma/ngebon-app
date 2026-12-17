@@ -112,8 +112,9 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                   AmountKeypad(onKey: _onKey),
                   const SizedBox(height: 12),
                   FilledButton(
