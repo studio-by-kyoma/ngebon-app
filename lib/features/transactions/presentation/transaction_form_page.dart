@@ -6,6 +6,8 @@ import '../../../core/utils/currency.dart';
 import '../data/transaction_repository.dart';
 import '../domain/amount_input.dart';
 import 'widgets/amount_keypad.dart';
+import '../../categories/data/category_repository.dart';
+import '../../categories/presentation/categories_page.dart';
 
 class TransactionFormPage extends ConsumerStatefulWidget {
   const TransactionFormPage({super.key, required this.type});
@@ -23,6 +25,12 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
   final _note = TextEditingController();
   String _digits = '';
   bool _saving = false;
+
+  int? _categoryId;
+
+  int? _resolveCategoryId(List<TransactionCategory> categories) {
+    return _categoryId ?? (categories.isEmpty ? null : categories.first.id);
+  }
 
   int get _amount => amountOf(_digits);
   bool get _isIncome => widget.type == TransactionType.income;
@@ -43,9 +51,13 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
     setState(() => _saving = true);
 
     final note = _note.text.trim();
+    final categories =
+    ref.read(categoriesByTypeProvider(widget.type)).asData?.value ??
+        const <TransactionCategory>[];
     await ref.read(transactionRepositoryProvider).add(
           type: widget.type,
           amount: _amount,
+          categoryId: _resolveCategoryId(categories),
           note: note.isEmpty ? null : note,
         );
 
@@ -61,6 +73,11 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
     final theme = Theme.of(context);
     final amountColor =
         _isIncome ? theme.colorScheme.primary : theme.colorScheme.error;
+    
+    final categories =
+        ref.watch(categoriesByTypeProvider(widget.type)).asData?.value ??
+            const <TransactionCategory>[];
+    final selectedCategoryId = _resolveCategoryId(categories);
 
     return Scaffold(
       // Keypad tidak ikut terdorong saat keyboard catatan muncul.
@@ -106,6 +123,30 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
                       border: const OutlineInputBorder(),
                     ),
                   ),
+                  Text('Kategori', style: theme.textTheme.labelLarge),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final category in categories)
+                        ChoiceChip(
+                          label: Text(category.name),
+                          selected: category.id == selectedCategoryId,
+                          onSelected: (_) => setState(() => _categoryId = category.id),
+                        ),
+                      ActionChip(
+                        avatar: const Icon(Icons.edit_outlined, size: 18),
+                        label: const Text('Kelola'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => CategoriesPage(initialType: widget.type),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
