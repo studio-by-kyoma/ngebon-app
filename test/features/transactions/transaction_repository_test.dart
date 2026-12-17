@@ -40,4 +40,40 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test('mengubah transaksi', () async {
+    final id = await repo.add(type: TransactionType.income, amount: 20000);
+    final saved = (await repo.watchAll().first).single;
+    expect(saved.id, id);
+
+    await repo.update(saved.copyWith(amount: 25000));
+
+    expect((await repo.watchAll().first).single.amount, 25000);
+  });
+
+  test('hapus lalu batal mengembalikan transaksi', () async {
+    await repo.add(type: TransactionType.expense, amount: 150000);
+    final saved = (await repo.watchAll().first).single;
+
+    await repo.delete(saved.id);
+    expect(await repo.watchAll().first, isEmpty);
+
+    await repo.restore(saved);
+    expect((await repo.watchAll().first).single.amount, 150000);
+  });
+
+  test('riwayat menyertakan nama kategori', () async {
+    final categories =
+        await db.select(db.categories).get();
+    final penjualan = categories.firstWhere((c) => c.name == 'Penjualan');
+    await repo.add(
+      type: TransactionType.income,
+      amount: 20000,
+      categoryId: penjualan.id,
+    );
+
+    final items = await repo.watchAllWithCategory().first;
+
+    expect(items.single.category?.name, 'Penjualan');
+  });
 }
