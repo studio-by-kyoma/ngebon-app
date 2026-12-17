@@ -7,6 +7,7 @@ import '../../transactions/data/transaction_repository.dart';
 import '../../transactions/presentation/transaction_form_page.dart';
 import '../../transactions/presentation/transaction_history_page.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
+import '../../transactions/presentation/widgets/quick_entries_section.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -58,6 +59,7 @@ class HomePage extends ConsumerWidget {
               ],
             ),
           ),
+          const QuickEntriesSection(),
           const SizedBox(height: 24),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
