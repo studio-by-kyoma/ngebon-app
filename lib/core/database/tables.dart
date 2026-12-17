@@ -14,7 +14,7 @@ class Customers extends Table {
       dateTime().withDefault(currentDateAndTime)();
 }
 
-@DataClassName('Category')
+@DataClassName('TransactionCategory')
 class Categories extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(min: 1, max: 40)();

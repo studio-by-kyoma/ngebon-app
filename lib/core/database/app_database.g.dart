@@ -456,7 +456,7 @@ class CustomersCompanion extends UpdateCompanion<Customer> {
 }
 
 class $CategoriesTable extends Categories
-    with TableInfo<$CategoriesTable, Category> {
+    with TableInfo<$CategoriesTable, TransactionCategory> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -505,7 +505,7 @@ class $CategoriesTable extends Categories
   static const String $name = 'categories';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Category> instance, {
+    Insertable<TransactionCategory> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -527,9 +527,9 @@ class $CategoriesTable extends Categories
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Category map(Map<String, dynamic> data, {String? tablePrefix}) {
+  TransactionCategory map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Category(
+    return TransactionCategory(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -556,11 +556,16 @@ class $CategoriesTable extends Categories
       const EnumIndexConverter<TransactionType>(TransactionType.values);
 }
 
-class Category extends DataClass implements Insertable<Category> {
+class TransactionCategory extends DataClass
+    implements Insertable<TransactionCategory> {
   final int id;
   final String name;
   final TransactionType type;
-  const Category({required this.id, required this.name, required this.type});
+  const TransactionCategory({
+    required this.id,
+    required this.name,
+    required this.type,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -580,12 +585,12 @@ class Category extends DataClass implements Insertable<Category> {
     );
   }
 
-  factory Category.fromJson(
+  factory TransactionCategory.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Category(
+    return TransactionCategory(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       type: $CategoriesTable.$convertertype.fromJson(
@@ -605,13 +610,17 @@ class Category extends DataClass implements Insertable<Category> {
     };
   }
 
-  Category copyWith({int? id, String? name, TransactionType? type}) => Category(
+  TransactionCategory copyWith({
+    int? id,
+    String? name,
+    TransactionType? type,
+  }) => TransactionCategory(
     id: id ?? this.id,
     name: name ?? this.name,
     type: type ?? this.type,
   );
-  Category copyWithCompanion(CategoriesCompanion data) {
-    return Category(
+  TransactionCategory copyWithCompanion(CategoriesCompanion data) {
+    return TransactionCategory(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       type: data.type.present ? data.type.value : this.type,
@@ -620,7 +629,7 @@ class Category extends DataClass implements Insertable<Category> {
 
   @override
   String toString() {
-    return (StringBuffer('Category(')
+    return (StringBuffer('TransactionCategory(')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('type: $type')
@@ -633,13 +642,13 @@ class Category extends DataClass implements Insertable<Category> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Category &&
+      (other is TransactionCategory &&
           other.id == this.id &&
           other.name == this.name &&
           other.type == this.type);
 }
 
-class CategoriesCompanion extends UpdateCompanion<Category> {
+class CategoriesCompanion extends UpdateCompanion<TransactionCategory> {
   final Value<int> id;
   final Value<String> name;
   final Value<TransactionType> type;
@@ -654,7 +663,7 @@ class CategoriesCompanion extends UpdateCompanion<Category> {
     required TransactionType type,
   }) : name = Value(name),
        type = Value(type);
-  static Insertable<Category> custom({
+  static Insertable<TransactionCategory> custom({
     Expression<int>? id,
     Expression<String>? name,
     Expression<int>? type,
@@ -2547,7 +2556,8 @@ typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
 });
 
 final class $$CategoriesTableReferences
-    extends BaseReferences<_$AppDatabase, $CategoriesTable, Category> {
+    extends
+        BaseReferences<_$AppDatabase, $CategoriesTable, TransactionCategory> {
   $$CategoriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$TransactionsTable, List<TransactionRecord>>
@@ -2694,14 +2704,14 @@ class $$CategoriesTableTableManager
         RootTableManager<
           _$AppDatabase,
           $CategoriesTable,
-          Category,
+          TransactionCategory,
           $$CategoriesTableFilterComposer,
           $$CategoriesTableOrderingComposer,
           $$CategoriesTableAnnotationComposer,
           $$CategoriesTableCreateCompanionBuilder,
           $$CategoriesTableUpdateCompanionBuilder,
-          (Category, $$CategoriesTableReferences),
-          Category,
+          (TransactionCategory, $$CategoriesTableReferences),
+          TransactionCategory,
           PrefetchHooks Function({bool transactionsRefs})
         > {
   $$CategoriesTableTableManager(_$AppDatabase db, $CategoriesTable table)
@@ -2728,7 +2738,7 @@ class $$CategoriesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$CategoriesTable, Category>(table),
+                  e.readTable<$CategoriesTable, TransactionCategory>(table),
                   $$CategoriesTableReferences(db, table, e),
                 ),
               )
@@ -2742,7 +2752,7 @@ class $$CategoriesTableTableManager
                 return [
                   if (transactionsRefs)
                     await $_getPrefetchedDataByColumns<
-                      Category,
+                      TransactionCategory,
                       $CategoriesTable,
                       TransactionRecord,
                       $TransactionsTable
@@ -2772,14 +2782,14 @@ typedef $$CategoriesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $CategoriesTable,
-      Category,
+      TransactionCategory,
       $$CategoriesTableFilterComposer,
       $$CategoriesTableOrderingComposer,
       $$CategoriesTableAnnotationComposer,
       $$CategoriesTableCreateCompanionBuilder,
       $$CategoriesTableUpdateCompanionBuilder,
-      (Category, $$CategoriesTableReferences),
-      Category,
+      (TransactionCategory, $$CategoriesTableReferences),
+      TransactionCategory,
       PrefetchHooks Function({bool transactionsRefs})
     >;
 typedef $$TransactionsTableCreateCompanionBuilder =
