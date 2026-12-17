@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../settings/presentation/settings_page.dart';
 import '../../store_profile/application/store_profile_notifier.dart';
 import '../../store_profile/presentation/store_profile_page.dart';
+import '../../categories/presentation/categories_page.dart';
 
 class MorePage extends ConsumerWidget {
   const MorePage({super.key});
@@ -25,6 +26,15 @@ class MorePage extends ConsumerWidget {
               MaterialPageRoute<void>(
                 builder: (_) => const StoreProfilePage(),
               ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.label_outline),
+            title: const Text('Kategori'),
+            subtitle: const Text('Kategori uang masuk dan keluar'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CategoriesPage()),
             ),
           ),
           ListTile(
