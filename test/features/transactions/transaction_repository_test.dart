@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ngebon/core/database/app_database.dart';
 import 'package:ngebon/features/transactions/data/transaction_repository.dart';
+import 'package:drift/drift.dart' show Value;
 
 void main() {
   late AppDatabase db;
@@ -13,6 +14,19 @@ void main() {
   });
 
   tearDown(() => db.close());
+    test('menyimpan path foto nota', () async {
+    await repo.add(
+      type: TransactionType.expense,
+      amount: 150000,
+      photoPath: '/data/receipts/receipt_1.jpg',
+    );
+
+    final saved = (await repo.watchAll().first).single;
+    expect(saved.photoPath, '/data/receipts/receipt_1.jpg');
+
+    await repo.update(saved.copyWith(photoPath: const Value(null)));
+    expect((await repo.watchAll().first).single.photoPath, isNull);
+  });
 
   test('menyimpan transaksi dan urut dari yang terbaru', () async {
     await repo.add(
