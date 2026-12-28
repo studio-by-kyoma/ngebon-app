@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'widgets/receipt_photo_field.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/utils/currency.dart';
@@ -29,6 +30,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
   final _note = TextEditingController();
   String _digits = '';
   int? _categoryId;
+  String? _photoPath;
   bool _saving = false;
 
   int get _amount => amountOf(_digits);
@@ -44,6 +46,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
       _digits = existing.amount.toString();
       _note.text = existing.note ?? '';
       _categoryId = existing.categoryId;
+      _photoPath = existing.photoPath;
     }
   }
 
@@ -81,6 +84,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
           amount: _amount,
           note: Value(note),
           categoryId: Value(categoryId),
+          photoPath: Value(_photoPath),
         ),
       );
       messenger.showSnackBar(
@@ -91,6 +95,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
         type: widget.type,
         amount: _amount,
         categoryId: categoryId,
+        photoPath: _photoPath,
         note: note,
       );
       messenger.showSnackBar(
@@ -237,6 +242,11 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
                           _isIncome ? 'Contoh: jual rokok' : 'Contoh: beli gas',
                       border: const OutlineInputBorder(),
                     ),
+                  ),
+                  const SizedBox(height: 16),
+                  ReceiptPhotoField(
+                    photoPath: _photoPath,
+                    onChanged: (path) => setState(() => _photoPath = path),
                   ),
                 ],
               ),
