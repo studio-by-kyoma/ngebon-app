@@ -15,6 +15,7 @@ class TransactionRepository {
     required int amount,
     String? note,
     int? categoryId,
+    String? photoPath,
     DateTime? occurredAt,
   }) {
     _checkAmount(amount);
@@ -24,6 +25,7 @@ class TransactionRepository {
             amount: amount,
             note: Value(note),
             categoryId: Value(categoryId),
+            photoPath: Value(photoPath),
             occurredAt: occurredAt ?? DateTime.now(),
           ),
         );

@@ -22,6 +22,7 @@ class TransactionTile extends StatelessWidget {
     final subtitle = [
       formatTime(transaction.occurredAt),
       if (transaction.note != null) transaction.note!,
+      if (transaction.photoPath != null) 'Ada foto nota',
     ].join(' • ');
 
     return ListTile(
