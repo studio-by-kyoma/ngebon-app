@@ -8,6 +8,7 @@ import '../../transactions/presentation/transaction_form_page.dart';
 import '../../transactions/presentation/transaction_history_page.dart';
 import '../../transactions/presentation/widgets/transaction_tile.dart';
 import '../../transactions/presentation/widgets/quick_entries_section.dart';
+import '../../transactions/presentation/widgets/today_summary_card.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -31,6 +32,8 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(top: 16, bottom: 96),
         children: [
+          const TodaySummaryCard(),
+          const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
